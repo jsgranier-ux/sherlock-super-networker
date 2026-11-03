@@ -1,0 +1,44 @@
+# Secrets et configuration de la machine
+.env
+config.local.md
+
+# Les goals du proprietaire. Ils parlent de sa vie, ils restent en local.
+goals.local.md
+
+# Le second brain. Le lien et la carte pointent vers des notes personnelles.
+brain
+brain-map.local.md
+
+# Toute la donnee du reseau reste en local. Ce sont de vraies personnes :
+# instantanes de la base, dossiers, fiches, lots d'assignation, meetings,
+# statuts, sorties Apify. Regle large et volontairement large : tout JSON du
+# pipeline est de la donnee, sauf les modeles .example.json.
+pipeline/*.json
+!pipeline/*.example.json
+pipeline/assign/
+pipeline/etat.md
+pipeline/journal/
+pipeline/map.tsv
+pipeline/linkedin-introuvables.txt
+_outputs/
+
+# Le brainstorm de l'etape 3. Il nomme des personnes reelles.
+pipeline/etape3.local.md
+
+# Le cercle personnel de la taxonomie. Il nomme ses groupes d'amis.
+pipeline/domaines_perso_local.py
+
+# Scripts a usage unique ecrits pour une fournee precise. Ils portent en dur
+# des noms de la base, ils n'ont aucune valeur hors de cette machine.
+pipeline/fixes.py
+pipeline/push_statut.py
+
+# Python
+__pycache__/
+*.pyc
+
+# Reglages locaux de Claude Code
+.claude/settings.local.json
+
+# macOS
+.DS_Store

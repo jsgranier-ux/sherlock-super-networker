@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Passage du soir sur les reunions, macOS.
+
+  Installation :
+    1. Remplacer les trois {{DOSSIER}} par le chemin absolu de ce dossier.
+    2. cp pipeline/launchd-meetings.plist.example ~/Library/LaunchAgents/com.sherlock-meetings.plist
+    3. launchctl load ~/Library/LaunchAgents/com.sherlock-meetings.plist
+
+  A n'installer que si on accepte des ecritures dans Notion et dans le
+  calendrier faites sans personne devant l'ecran.
+
+  Il tourne a 20h00, apres le passage reseau de 19h00, pour ne pas se marcher
+  dessus avec lui.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.sherlock-meetings</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>{{DOSSIER}}/pipeline/run-meetings.sh</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>20</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <!-- si l'ordi etait eteint a 20h, le job part au reveil -->
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>{{DOSSIER}}/pipeline/journal/launchd-meetings.out</string>
+    <key>StandardErrorPath</key>
+    <string>{{DOSSIER}}/pipeline/journal/launchd-meetings.err</string>
+</dict>
+</plist>

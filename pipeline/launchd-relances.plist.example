@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Remplissage de la session de relances du dimanche, macOS.
+
+  Installation :
+    1. Remplacer les trois {{DOSSIER}} par le chemin absolu de ce dossier.
+    2. cp pipeline/launchd-relances.plist.example ~/Library/LaunchAgents/com.sherlock-relances.plist
+    3. launchctl load ~/Library/LaunchAgents/com.sherlock-relances.plist
+
+  Il tourne tous les dimanches a 7h45. La serie "Session relance reseau" est
+  bimensuelle, donc un dimanche sur deux le script constate qu'il n'y a pas
+  d'occurrence et s'arrete sans rien ecrire.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.sherlock-relances</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>{{DOSSIER}}/pipeline/run-relances.sh</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>0</integer>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>45</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <key>StandardOutPath</key>
+    <string>{{DOSSIER}}/pipeline/journal/launchd-relances.out</string>
+    <key>StandardErrorPath</key>
+    <string>{{DOSSIER}}/pipeline/journal/launchd-relances.err</string>
+</dict>
+</plist>

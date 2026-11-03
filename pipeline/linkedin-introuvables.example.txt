@@ -1,0 +1,3 @@
+# Recherches LinkedIn tentees sans resultat fiable. Ne pas relancer.
+# Format : Nom | boite | raison | date
+Ada Lovelace | Analytical Engine | trop d'homonymes, aucun ne recoupe la boite | 2026-01-01
